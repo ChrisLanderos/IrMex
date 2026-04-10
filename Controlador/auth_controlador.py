@@ -7,7 +7,6 @@ from Vista.auth_vista import (
     render_registro
 )
 
-# CONTROLADOR - Recibe peticiones, usa el Modelo y llama a la Vista
 auth_bp = Blueprint("auth", __name__)
 
 
