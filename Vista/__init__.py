@@ -1,0 +1,1 @@
+from .auth_vista import render_login, render_inicio, render_olvide_contrasena, render_registro

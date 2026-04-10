@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}IrMex{% endblock %}
+
+{% block contenido %}
+<div class="card">
+  <div class="card-header">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo-img"/>
+    </div>
+    <h1>IrMex</h1>
+    <p>Inicia sesión en tu cuenta</p>
+  </div>
+
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+      {% for categoria, mensaje in mensajes %}
+        <div class="alerta alerta-{{ categoria }}">{{ mensaje }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('auth.login') }}">
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" name="correo"
+             placeholder="ejemplo@correo.com" required autocomplete="email"/>
+    </div>
+    <div class="campo">
+      <label for="contrasena">Contraseña</label>
+      <div class="input-pass">
+        <input type="password" id="contrasena" name="contrasena"
+               placeholder="••••••••" required autocomplete="current-password"/>
+        <button type="button" class="ojo" onclick="togglePass()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="olvide">
+      <a href="{{ url_for('auth.olvide_contrasena') }}">¿Olvidaste tu contraseña?</a>
+    </div>
+    <button type="submit" class="btn-ingresar">Ingresar</button>
+  </form>
+
+  <div class="pie">
+    <p>¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function togglePass() {
+    const input = document.getElementById('contrasena');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+</script>
+{% endblock %}

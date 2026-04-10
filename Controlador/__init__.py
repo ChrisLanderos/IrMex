@@ -1,0 +1,1 @@
+from .auth_controlador import auth_bp
